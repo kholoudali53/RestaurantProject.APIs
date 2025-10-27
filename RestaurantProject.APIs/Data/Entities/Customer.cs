@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using RestaurantProject.APIs.Data.Entities.Orders;
+using System.ComponentModel.DataAnnotations;
 
 namespace RestaurantProject.APIs.Data.Entities
 {

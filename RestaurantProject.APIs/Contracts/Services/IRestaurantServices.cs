@@ -1,5 +1,5 @@
 ﻿using RestaurantProject.APIs.Dtos.Restaurant;
-namespace RestaurantProject.APIs.Services.RestaurantServices
+namespace RestaurantProject.APIs.Contracts.Services
 {
     public interface IRestaurantServices
     {

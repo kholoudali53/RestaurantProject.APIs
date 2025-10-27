@@ -1,5 +1,5 @@
 ﻿using RestaurantProject.APIs.Dtos.Category;
-namespace RestaurantProject.APIs.Services.CategoryServices
+namespace RestaurantProject.APIs.Contracts.Services
 {
     public interface ICategoryService
     {

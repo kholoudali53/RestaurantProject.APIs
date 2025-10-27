@@ -1,6 +1,6 @@
 ﻿using RestaurantProject.APIs.Dtos.Product;
 
-namespace RestaurantProject.APIs.Services.ProductServices
+namespace RestaurantProject.APIs.Contracts.Services
 {
     public interface IProductService
     {

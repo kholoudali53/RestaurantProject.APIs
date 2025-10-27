@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using RestaurantProject.APIs.Contracts.Services;
 using RestaurantProject.APIs.Dtos.Restaurant;
-using RestaurantProject.APIs.Services.RestaurantServices;
 
 namespace RestaurantProject.APIs.Controllers
 {

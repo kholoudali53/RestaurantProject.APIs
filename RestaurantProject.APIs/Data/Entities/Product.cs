@@ -1,9 +1,13 @@
-﻿namespace RestaurantProject.APIs.Data.Entities
+﻿
+using RestaurantProject.APIs.Data.Entities.Orders;
+
+namespace RestaurantProject.APIs.Data.Entities
 {
     public class Product
     {
         public int Id { get; set; }
         public string Name { get; set; }
+        public string PictureUrl { get; set; }
         public string Description { get; set; }
         public decimal Price { get; set; }
 

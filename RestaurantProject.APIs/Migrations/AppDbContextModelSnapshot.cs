@@ -78,57 +78,134 @@ namespace RestaurantProject.APIs.Migrations
                     b.ToTable("Customers");
                 });
 
-            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Order", b =>
+            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Orders.DeliveryDetails", b =>
                 {
-                    b.Property<int>("id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Cost")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("DeliveryTime")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DeliveryMethods");
+                });
+
+            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Orders.Order", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("CustomerId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("CustomerId1")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DeliveryDetailsId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("EmailOfBuyer")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<decimal>("TotalPrice")
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Total")
                         .HasColumnType("decimal(18,2)");
 
-                    b.HasKey("id");
+                    b.HasKey("Id");
 
                     b.HasIndex("CustomerId");
+
+                    b.HasIndex("CustomerId1");
+
+                    b.HasIndex("DeliveryDetailsId");
 
                     b.ToTable("Orders");
                 });
 
-            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.OrderItem", b =>
+            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Orders.OrderItem", b =>
                 {
-                    b.Property<int>("id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("OrderId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("OrderId1")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductItemOrderId")
                         .HasColumnType("int");
 
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("UnitPrice")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.HasKey("id");
+                    b.HasKey("Id");
 
                     b.HasIndex("OrderId");
 
+                    b.HasIndex("OrderId1");
+
                     b.HasIndex("ProductId");
 
+                    b.HasIndex("ProductItemOrderId");
+
                     b.ToTable("OrderItems");
+                });
+
+            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Orders.ProductItemOrder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("PictureUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ProductItemOrder");
                 });
 
             modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Product", b =>
@@ -196,24 +273,75 @@ namespace RestaurantProject.APIs.Migrations
                     b.Navigation("Restaurant");
                 });
 
-            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Order", b =>
+            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Orders.Order", b =>
                 {
                     b.HasOne("RestaurantProject.APIs.Data.Entities.Customer", "Customer")
-                        .WithMany("Orders")
+                        .WithMany()
                         .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("RestaurantProject.APIs.Data.Entities.Customer", null)
+                        .WithMany("Orders")
+                        .HasForeignKey("CustomerId1");
+
+                    b.HasOne("RestaurantProject.APIs.Data.Entities.Orders.DeliveryDetails", "DeliveryDetails")
+                        .WithMany()
+                        .HasForeignKey("DeliveryDetailsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsOne("RestaurantProject.APIs.Data.Entities.Orders.Address", "Address", b1 =>
+                        {
+                            b1.Property<int>("OrderId")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("City")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("FirstName")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<int>("Id")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("LastName")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Street")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("OrderId");
+
+                            b1.ToTable("Orders");
+
+                            b1.WithOwner()
+                                .HasForeignKey("OrderId");
+                        });
+
+                    b.Navigation("Address")
+                        .IsRequired();
+
                     b.Navigation("Customer");
+
+                    b.Navigation("DeliveryDetails");
                 });
 
-            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.OrderItem", b =>
+            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Orders.OrderItem", b =>
                 {
-                    b.HasOne("RestaurantProject.APIs.Data.Entities.Order", "Order")
-                        .WithMany("OrderItems")
+                    b.HasOne("RestaurantProject.APIs.Data.Entities.Orders.Order", "Order")
+                        .WithMany()
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("RestaurantProject.APIs.Data.Entities.Orders.Order", null)
+                        .WithMany("Items")
+                        .HasForeignKey("OrderId1");
 
                     b.HasOne("RestaurantProject.APIs.Data.Entities.Product", "Product")
                         .WithMany("OrderItems")
@@ -221,9 +349,17 @@ namespace RestaurantProject.APIs.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("RestaurantProject.APIs.Data.Entities.Orders.ProductItemOrder", "ProductItemOrder")
+                        .WithMany()
+                        .HasForeignKey("ProductItemOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Order");
 
                     b.Navigation("Product");
+
+                    b.Navigation("ProductItemOrder");
                 });
 
             modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Product", b =>
@@ -247,9 +383,9 @@ namespace RestaurantProject.APIs.Migrations
                     b.Navigation("Orders");
                 });
 
-            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Order", b =>
+            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Orders.Order", b =>
                 {
-                    b.Navigation("OrderItems");
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Product", b =>

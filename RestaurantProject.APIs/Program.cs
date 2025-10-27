@@ -1,9 +1,6 @@
-
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using RestaurantProject.APIs.Contracts.Services;
 using RestaurantProject.APIs.Data.AppDbContext;
-using RestaurantProject.APIs.Data.Contexts;
-using RestaurantProject.APIs.Identity;
 using RestaurantProject.APIs.Services.CategoryServices;
 using RestaurantProject.APIs.Services.ProductServices;
 using RestaurantProject.APIs.Services.RestaurantServices;
@@ -28,18 +25,10 @@ namespace RestaurantProject.APIs
                 option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
 
-            builder.Services.AddDbContext<IdentityAppDbContext>(option =>
-            {
-                option.UseSqlServer(builder.Configuration.GetConnectionString("IdentityConnection"));
-            });
 
             builder.Services.AddScoped<IRestaurantServices, RestaurantServices>();
             builder.Services.AddScoped<ICategoryService, CategoryService>();
             builder.Services.AddScoped<IProductService, ProductService>();
-            builder.Services.AddIdentity<AppUser, IdentityRole>() //allow dependency injection for all identity services
-                .AddEntityFrameworkStores<IdentityAppDbContext>();
-                //.AddDefaultTokenProviders();
-            builder.Services.AddScoped<UserManager<AppUser>>();
 
             var app = builder.Build();
 

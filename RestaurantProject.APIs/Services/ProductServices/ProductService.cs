@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using RestaurantProject.APIs.Contracts.Services;
 using RestaurantProject.APIs.Data.AppDbContext;
 using RestaurantProject.APIs.Data.Entities;
 using RestaurantProject.APIs.Dtos.Product;
@@ -21,6 +22,7 @@ namespace RestaurantProject.APIs.Services.ProductServices
                 {
                     Id = c.Id,
                     Name = c.Name,
+                    PictureUrl = c.PictureUrl,
                     Description = c.Description,
                     Price = c.Price
                 }).ToListAsync();
@@ -36,6 +38,7 @@ namespace RestaurantProject.APIs.Services.ProductServices
                 {
                     Id = c.Id,
                     Name = c.Name,
+                    PictureUrl = c.PictureUrl,
                     Description = c.Description,
                     Price= c.Price
                 }).FirstOrDefaultAsync();
@@ -54,6 +57,7 @@ namespace RestaurantProject.APIs.Services.ProductServices
             var product = new Product
             {
                 Name = productDto.Name,
+                PictureUrl = productDto.PictureUrl,
                 Description = productDto.Description,
                 Price = productDto.Price,
                 CategoryId = productDto.CategoryId.Value
@@ -67,6 +71,7 @@ namespace RestaurantProject.APIs.Services.ProductServices
             {
                 Id = product.Id,
                 Name = product.Name,
+                PictureUrl = product.PictureUrl,
                 Description = product.Description,
                 Price = product.Price,
                 CategoryId = product.CategoryId
@@ -96,6 +101,7 @@ namespace RestaurantProject.APIs.Services.ProductServices
             }
 
             product.Name = productDto.Name;
+            product.PictureUrl = productDto.PictureUrl;
             product.Description = productDto.Description;
             product.Price = productDto.Price;
 
@@ -105,6 +111,7 @@ namespace RestaurantProject.APIs.Services.ProductServices
             {
                 Id = product.Id,
                 Name = product.Name,
+                PictureUrl = product.PictureUrl,
                 Description = product.Description,
                 Price = product.Price,
                 Category = product.Category != null ? product.Category.Name : null // Safe check

@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RestaurantProject.APIs.Data.Entities;
+using RestaurantProject.APIs.Data.Entities.Orders;
 using System.Reflection;
 
 namespace RestaurantProject.APIs.Data.AppDbContext
@@ -22,5 +23,6 @@ namespace RestaurantProject.APIs.Data.AppDbContext
         public DbSet<Customer> Customers { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderItem> OrderItems { get; set; }
+        public DbSet<DeliveryDetails> DeliveryMethods { get; set; }
     }
 }

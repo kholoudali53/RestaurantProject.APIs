@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using RestaurantProject.APIs.Data.Entities;
+using RestaurantProject.APIs.Data.Entities.Orders;
 
 namespace RestaurantProject.APIs.Data.Configurations
 {
@@ -11,13 +11,13 @@ namespace RestaurantProject.APIs.Data.Configurations
             builder.Property(oi => oi.Quantity)
                    .IsRequired();
 
-            builder.Property(oi => oi.UnitPrice)
+            builder.Property(oi => oi.Price)
                      .IsRequired()
                      .HasColumnType("decimal(18,2)");
 
             // Relationships
             builder.HasOne(oi => oi.Order)
-                   .WithMany(o => o.OrderItems)
+                   .WithMany()
                    .HasForeignKey(oi => oi.OrderId)
                    .OnDelete(DeleteBehavior.Cascade);
 

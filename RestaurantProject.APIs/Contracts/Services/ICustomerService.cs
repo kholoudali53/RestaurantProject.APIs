@@ -1,5 +1,4 @@
-﻿
-namespace RestaurantProject.APIs.Services.CustomerServices
+﻿namespace RestaurantProject.APIs.Contracts.Services
 {
     public interface ICustomerService
     {

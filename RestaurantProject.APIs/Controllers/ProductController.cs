@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using RestaurantProject.APIs.Contracts.Services;
 using RestaurantProject.APIs.Data.Entities;
 using RestaurantProject.APIs.Dtos.Category;
 using RestaurantProject.APIs.Dtos.Product;
-using RestaurantProject.APIs.Services.ProductServices;
 
 namespace RestaurantProject.APIs.Controllers
 {

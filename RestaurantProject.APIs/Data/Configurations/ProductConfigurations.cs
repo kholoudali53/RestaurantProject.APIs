@@ -12,6 +12,9 @@ namespace RestaurantProject.APIs.Data.Configurations
                    .IsRequired()
                    .HasMaxLength(100);
 
+            builder.Property(p => p.PictureUrl)
+                     .HasMaxLength(200);
+
             builder.Property(p => p.Description)
                      .HasMaxLength(500);
 
