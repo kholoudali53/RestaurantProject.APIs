@@ -1,7 +1,7 @@
 ﻿using RestaurantProject.APIs.Dtos.Category;
 namespace RestaurantProject.APIs.Contracts.Services
 {
-    public interface ICategoryService
+    public interface ICategoryServices
     {
         Task<IEnumerable<CategoryDto>> GetAllCategoriesAsync();
         Task<CategoryDto> GetCategoryByIdAsync(int id);

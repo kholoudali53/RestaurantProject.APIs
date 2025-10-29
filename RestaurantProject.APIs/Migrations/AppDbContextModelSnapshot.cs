@@ -78,34 +78,6 @@ namespace RestaurantProject.APIs.Migrations
                     b.ToTable("Customers");
                 });
 
-            modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Orders.DeliveryDetails", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<decimal>("Cost")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("DeliveryTime")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("DeliveryMethods");
-                });
-
             modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Orders.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -118,9 +90,6 @@ namespace RestaurantProject.APIs.Migrations
                         .HasColumnType("int");
 
                     b.Property<int?>("CustomerId1")
-                        .HasColumnType("int");
-
-                    b.Property<int>("DeliveryDetailsId")
                         .HasColumnType("int");
 
                     b.Property<string>("EmailOfBuyer")
@@ -142,8 +111,6 @@ namespace RestaurantProject.APIs.Migrations
                     b.HasIndex("CustomerId");
 
                     b.HasIndex("CustomerId1");
-
-                    b.HasIndex("DeliveryDetailsId");
 
                     b.ToTable("Orders");
                 });
@@ -229,6 +196,11 @@ namespace RestaurantProject.APIs.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<string>("PictureUrl")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
@@ -285,12 +257,6 @@ namespace RestaurantProject.APIs.Migrations
                         .WithMany("Orders")
                         .HasForeignKey("CustomerId1");
 
-                    b.HasOne("RestaurantProject.APIs.Data.Entities.Orders.DeliveryDetails", "DeliveryDetails")
-                        .WithMany()
-                        .HasForeignKey("DeliveryDetailsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.OwnsOne("RestaurantProject.APIs.Data.Entities.Orders.Address", "Address", b1 =>
                         {
                             b1.Property<int>("OrderId")
@@ -327,8 +293,6 @@ namespace RestaurantProject.APIs.Migrations
                         .IsRequired();
 
                     b.Navigation("Customer");
-
-                    b.Navigation("DeliveryDetails");
                 });
 
             modelBuilder.Entity("RestaurantProject.APIs.Data.Entities.Orders.OrderItem", b =>

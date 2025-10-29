@@ -9,7 +9,7 @@ namespace RestaurantProject.APIs.Dtos.OrdersDto
         public Address Address { get; set; }
         public List<OrderItemDto> Items { get; set; }
         public decimal Total { get; set; }
-        public DeliveryDetails DeliveryDetails { get; set; }
+        //public DeliveryDetails DeliveryDetails { get; set; }
         public DateTime OrderDate { get; set; }
         public string Status { get; set; }   
         public int? CustomerId { get; set; }

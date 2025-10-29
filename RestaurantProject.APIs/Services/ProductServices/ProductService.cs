@@ -24,7 +24,9 @@ namespace RestaurantProject.APIs.Services.ProductServices
                     Name = c.Name,
                     PictureUrl = c.PictureUrl,
                     Description = c.Description,
-                    Price = c.Price
+                    Price = c.Price,
+                    CategoryId = c.CategoryId,
+                    Category = c.Category.Name
                 }).ToListAsync();
 
             return products;
@@ -40,7 +42,9 @@ namespace RestaurantProject.APIs.Services.ProductServices
                     Name = c.Name,
                     PictureUrl = c.PictureUrl,
                     Description = c.Description,
-                    Price= c.Price
+                    Price= c.Price,
+                    CategoryId = c.CategoryId,
+                    Category = c.Category.Name
                 }).FirstOrDefaultAsync();
 
             return product;
@@ -114,7 +118,7 @@ namespace RestaurantProject.APIs.Services.ProductServices
                 PictureUrl = product.PictureUrl,
                 Description = product.Description,
                 Price = product.Price,
-                Category = product.Category != null ? product.Category.Name : null // Safe check
+                Category = product.Category.Name
             };
         }
 

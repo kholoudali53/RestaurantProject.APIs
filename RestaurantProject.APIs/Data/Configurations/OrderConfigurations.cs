@@ -18,7 +18,7 @@ namespace RestaurantProject.APIs.Data.Configurations
 
             builder.OwnsOne(O => O.Address, SA => SA.WithOwner());
 
-            builder.HasOne(O => O.DeliveryDetails).WithMany();
+            //builder.HasOne(O => O.DeliveryDetails).WithMany();
 
             // Relationships
             builder.HasOne(o => o.Customer)

@@ -8,9 +8,9 @@ namespace RestaurantProject.APIs.Controllers
     [ApiController]
     public class CategoryController : ControllerBase
     {
-        private readonly ICategoryService _categoryService;
+        private readonly ICategoryServices _categoryService;
 
-        public CategoryController(ICategoryService categoryService)
+        public CategoryController(ICategoryServices categoryService)
         {
             _categoryService = categoryService;
         }

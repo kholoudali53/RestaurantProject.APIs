@@ -1,8 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using RestaurantProject.APIs.Contracts.Services;
-using RestaurantProject.APIs.Data.Entities;
-using RestaurantProject.APIs.Dtos.Category;
 using RestaurantProject.APIs.Dtos.Product;
 
 namespace RestaurantProject.APIs.Controllers
@@ -30,13 +27,13 @@ namespace RestaurantProject.APIs.Controllers
         {
             var product = await _productService.GetProductByIdAsync(id);
 
-            var checkResult = product ?? throw new Exception("Not found Category");
+            var checkResult = product ?? throw new Exception("Not found Product");
 
             return Ok(product);
         }
 
         [HttpPost("CreateProduct")]
-        public async Task<ActionResult> CreateProduct([FromBody] CreateProductDto createProduct)
+        public async Task<IActionResult> CreateProduct([FromBody] CreateProductDto createProduct)
         {
             var createdProduct = await _productService.CreateProductAsync(createProduct);
             return Ok(createdProduct);

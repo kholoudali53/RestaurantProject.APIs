@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using RestaurantProject.APIs.Contracts.Services;
 using RestaurantProject.APIs.Data.AppDbContext;
 using RestaurantProject.APIs.Services.CategoryServices;
+using RestaurantProject.APIs.Services.CustomerServices;
+using RestaurantProject.APIs.Services.OrderServices;
 using RestaurantProject.APIs.Services.ProductServices;
 using RestaurantProject.APIs.Services.RestaurantServices;
 
@@ -27,8 +29,10 @@ namespace RestaurantProject.APIs
 
 
             builder.Services.AddScoped<IRestaurantServices, RestaurantServices>();
-            builder.Services.AddScoped<ICategoryService, CategoryService>();
+            builder.Services.AddScoped<ICategoryServices, CategoryService>();
             builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<IOrderServices, OrderService>();
+            builder.Services.AddScoped<ICustomerServices, CustomerService>();
 
             var app = builder.Build();
 
